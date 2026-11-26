@@ -2298,7 +2298,13 @@ function openProductModal(idx) {
   pmIdx = idx; pmQty = 1; pmWarna = "";
   const track = document.getElementById("pmGalleryTrack");
   const items = [];
-  if (p.video) items.push(`<div class="pm-gallery-item"><video src="${p.video}" poster="${p.img || p.foto || IMG.bouquetPink}" controls playsinline preload="metadata" style="max-width:100%;max-height:100%"></video></div>`);
+  if (p.video) {
+    if (/tiktok\.com/i.test(p.video)) {
+      items.push(`<div class="pm-gallery-item"><iframe src="${p.video}" style="width:100%;height:100%;border:0" allow="autoplay;encrypted-media" allowfullscreen loading="lazy"></iframe></div>`);
+    } else {
+      items.push(`<div class="pm-gallery-item"><video src="${p.video}" poster="${p.img || p.foto || IMG.bouquetPink}" controls playsinline preload="metadata" style="max-width:100%;max-height:100%"></video></div>`);
+    }
+  }
   items.push(`<div class="pm-gallery-item"><img src="${p.foto || p.img || IMG.bouquetPink}" alt="${p.nama}"></div>`);
   warnaList(p).filter(w => w.tersedia !== false).forEach(w => { if (w.img) items.push(`<div class="pm-gallery-item"><img src="${w.img}" alt="${w.nama}"></div>`); });
   track.innerHTML = items.join("");

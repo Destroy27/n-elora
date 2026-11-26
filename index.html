@@ -194,7 +194,7 @@ section{padding:clamp(20px, 3.5vw, 56px) 0;position:relative}
 .card-body{padding:8px 10px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card-cat{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--soft-pink);}
 .card-title{font-size:12px;font-weight:700;line-height:1.3}
-.card-desc{display:none;}
+.card-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;min-height:3.2em;margin-top:4px;}
 .card-foot{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;align-items:stretch;gap:6px;}
 .price{font-weight:700;color:var(--rose-ink);font-size:13px}
 .price small{font-size:10px;color:var(--text-muted);font-weight:600}
@@ -2448,12 +2448,11 @@ function checkoutCart() {
 function bindProductCards() {
   if (!grid) return;
   grid.addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (!card) return;
     const btn = e.target.closest(".btn-buy");
-    if (!btn) return;
-    e.preventDefault();
-    const card = btn.closest(".card");
-    const idx = parseInt(card.dataset.idx, 10);
-    openProductModal(idx);
+    if (btn) e.preventDefault();
+    openProductModal(parseInt(card.dataset.idx, 10));
   });
 }
 

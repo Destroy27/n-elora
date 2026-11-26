@@ -538,6 +538,11 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,1.9rem);margi
           <label for="fDesc">Deskripsi</label>
           <input type="text" id="fDesc" placeholder="Ceritakan singkat tentang produk">
         </div>
+        <div class="field full">
+          <label for="fVideo">URL video produk (opsional)</label>
+          <input type="url" id="fVideo" placeholder="https://...mp4 atau link YouTube">
+          <p class="hint-text">Jika diisi, video tampil di kartu dan detail produk.</p>
+        </div>
         <div class="field">
           <label for="fBadge">Badge</label>
           <input type="text" id="fBadge" placeholder="Best Seller, Favorit, ...">
@@ -1854,6 +1859,7 @@ function openModal(i){
   isiPilihanKategori(p.kategori || "buket");
   document.getElementById("fEmoji").value = p.emoji || "";
   document.getElementById("fDesc").value = p.desc || "";
+  document.getElementById("fVideo").value = p.video || "";
   document.getElementById("fBadge").value = p.badge || "";
   document.getElementById("fHarga").value = fmtNum(parseNum(p.harga));
   document.getElementById("fCost").value = fmtNum(parseNum(p.cost));

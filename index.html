@@ -189,6 +189,9 @@ section{padding:clamp(20px, 3.5vw, 56px) 0;position:relative}
 .card:hover{box-shadow:var(--shadow-md);}
 .card-img{position:relative;aspect-ratio:4/3.5;display:grid;place-items:center;background:#FFFFFF;overflow:hidden;padding:6px 6px 4px;}
 .card-watercolor,.card-photo{width:100%;height:100%;object-fit:contain;filter:none;will-change:transform;}
+.card-video-wrap{position:relative;width:100%;height:100%;}
+.card-video-wrap .card-photo{width:100%;height:100%;object-fit:cover;display:block;}
+.card-play{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5);background:rgba(0,0,0,.18);pointer-events:none;}
 .card-photo{border-radius:10px;}
 .card-badge{position:absolute;top:8px;left:8px;z-index:2;background:var(--blush);color:var(--rose-ink);font-size:8px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:0.5px;text-transform:uppercase;box-shadow:var(--shadow-sm);border:1px solid rgba(244,163,192,0.3);}
 .card-body{padding:8px 10px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
@@ -1043,7 +1046,8 @@ function rapikan(list){
     foto:  p.foto || "",
     img:   p.img  || p.foto || IMG.bouquetPink,
     size:  (Array.isArray(p.size) ? p.size : []).map(s => typeof s === "string" ? { nama: s, tersedia: true } : { nama: s.nama || "", tersedia: s.tersedia !== false }).filter(s => s.nama),
-    promo: p.promo || null
+    promo: p.promo || null,
+    video: p.video || ""
   }));
 }
 function muatSkrip(src){
@@ -1179,9 +1183,14 @@ function renderProduk() {
   grid.innerHTML = urutan.map(({ p, idx }) => {
     const promo = promoAktif(p);
     const { original, akhir, cashback } = hitungPromo(p.harga, promo);
-    const media = p.foto
-      ? `<img class="card-photo" src="${p.foto}" alt="${p.nama}" loading="lazy">`
-      : `<img class="card-watercolor" src="${p.img || IMG.bouquetPink}" alt="${p.nama}" loading="lazy">`;
+    let media;
+    if (p.video) {
+      media = `<div class="card-video-wrap"><img class="card-photo" src="${p.img || p.foto || IMG.bouquetPink}" alt="${p.nama}" loading="lazy"><span class="card-play" aria-hidden="true">&#9658;</span></div>`;
+    } else if (p.foto) {
+      media = `<img class="card-photo" src="${p.foto}" alt="${p.nama}" loading="lazy">`;
+    } else {
+      media = `<img class="card-watercolor" src="${p.img || IMG.bouquetPink}" alt="${p.nama}" loading="lazy">`;
+    }
     let promoBadge = "";
     if (promo) {
       const cls = promo.tipe === "cashback" ? "cashback" : (promo.tipe === "promo" ? "promo" : "");
@@ -2288,9 +2297,11 @@ function openProductModal(idx) {
   if (!p) return;
   pmIdx = idx; pmQty = 1; pmWarna = "";
   const track = document.getElementById("pmGalleryTrack");
-  const imgs = [p.foto || p.img || IMG.bouquetPink];
-  warnaList(p).filter(w => w.tersedia !== false).forEach(w => { if (w.img && !imgs.includes(w.img)) imgs.push(w.img); });
-  track.innerHTML = imgs.map(src => `<div class="pm-gallery-item"><img src="${src}" alt="${p.nama}"></div>`).join("");
+  const items = [];
+  if (p.video) items.push(`<div class="pm-gallery-item"><video src="${p.video}" poster="${p.img || p.foto || IMG.bouquetPink}" controls playsinline preload="metadata" style="max-width:100%;max-height:100%"></video></div>`);
+  items.push(`<div class="pm-gallery-item"><img src="${p.foto || p.img || IMG.bouquetPink}" alt="${p.nama}"></div>`);
+  warnaList(p).filter(w => w.tersedia !== false).forEach(w => { if (w.img) items.push(`<div class="pm-gallery-item"><img src="${w.img}" alt="${w.nama}"></div>`); });
+  track.innerHTML = items.join("");
   track.scrollLeft = 0;
   document.getElementById("pmTitle").textContent = p.nama;
   const promo = promoAktif(p);

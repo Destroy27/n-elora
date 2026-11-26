@@ -685,6 +685,7 @@ footer{padding:20px 0 16px;border-top:1px solid rgba(244,163,192,0.2);}
       Mau request warna atau jenis bunga tertentu?
       <a href="#" class="js-wa" data-pesan="Halo N.Elora 🌸, saya mau tanya-tanya & request custom bunga kawat bulu.">Chat kami</a>.
     </p>
+    <div id="etalaseVideo" style="margin-top:24px"></div>
   </div>
 </section>
 
@@ -880,6 +881,7 @@ const DEFAULT_WEB = {
   jamWaktu: "09.00 - 20.00 WIB",
   waPesan: "Halo N.Elora \u{1F338}, saya mau tanya-tanya.",
   marquee: "Handmade with love|Buket Kawat Bulu|Custom Request|Tahan Lama",
+  etalaseVideo: "",
   ig: "",
   tiktok: "",
   facebook: "",
@@ -914,6 +916,21 @@ function terapkanWeb(cfg){
     social.style.display = social.children.length ? "flex" : "none";
   }
 
+  const etalaseVid = document.getElementById("etalaseVideo");
+  if (etalaseVid) {
+    if (c.etalaseVideo && String(c.etalaseVideo).trim()) {
+      const url = String(c.etalaseVideo).trim();
+      if (/tiktok\.com/i.test(url)) {
+        etalaseVid.innerHTML = '<div style="max-width:560px;margin:0 auto;aspect-ratio:9/16"><iframe src="' + esc(url) + '" style="width:100%;height:100%;border:0;border-radius:16px" allow="autoplay;encrypted-media" allowfullscreen loading="lazy"></iframe></div>';
+      } else {
+        etalaseVid.innerHTML = '<div style="max-width:720px;margin:0 auto"><video src="' + esc(url) + '" controls playsinline preload="none" poster="" style="width:100%;border-radius:16px"></video></div>';
+      }
+      etalaseVid.style.display = "";
+    } else {
+      etalaseVid.innerHTML = "";
+      etalaseVid.style.display = "none";
+    }
+  }
   document.querySelectorAll(".js-wa").forEach(el => {
     const pesan = (el.id === "waLink") ? c.waPesan : (el.dataset.pesan || c.waPesan);
     el.setAttribute("href", "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(pesan));

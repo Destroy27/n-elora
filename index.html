@@ -686,6 +686,7 @@ footer{padding:20px 0 16px;border-top:1px solid rgba(244,163,192,0.2);}
       <a href="#" class="js-wa" data-pesan="Halo N.Elora 🌸, saya mau tanya-tanya & request custom bunga kawat bulu.">Chat kami</a>.
     </p>
     <div id="etalaseVideo" style="margin-top:24px"></div>
+    <div id="galeriTestimoni" style="margin-top:32px"></div>
   </div>
 </section>
 
@@ -882,6 +883,7 @@ const DEFAULT_WEB = {
   waPesan: "Halo N.Elora \u{1F338}, saya mau tanya-tanya.",
   marquee: "Handmade with love|Buket Kawat Bulu|Custom Request|Tahan Lama",
   etalaseVideo: "",
+  testimoniVideo: "",
   ig: "",
   tiktok: "",
   facebook: "",
@@ -929,6 +931,24 @@ function terapkanWeb(cfg){
     } else {
       etalaseVid.innerHTML = "";
       etalaseVid.style.display = "none";
+    }
+  }
+  const galTest = document.getElementById("galeriTestimoni");
+  if (galTest) {
+    const urls = String(c.testimoniVideo || "").split(/[|\n,]+/).map(x=>x.trim()).filter(Boolean);
+    if (urls.length) {
+      galTest.innerHTML = '<h3 style="text-align:center;margin-bottom:12px;font-size:16px;color:var(--rose-ink)">Testimoni Pelanggan</h3>' +
+        '<div style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px">' +
+        urls.map(url => {
+          if (/tiktok\.com/i.test(url)) {
+            return '<div style="flex:0 0 260px;scroll-snap-align:center"><iframe src="' + esc(url) + '" style="width:100%;aspect-ratio:9/16;border:0;border-radius:12px" allow="autoplay;encrypted-media" allowfullscreen loading="lazy"></iframe></div>';
+          }
+          return '<div style="flex:0 0 260px;scroll-snap-align:center"><video src="' + esc(url) + '" controls playsinline preload="none" poster="" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000"></video></div>';
+        }).join("") + '</div>';
+      galTest.style.display = "";
+    } else {
+      galTest.innerHTML = "";
+      galTest.style.display = "none";
     }
   }
   document.querySelectorAll(".js-wa").forEach(el => {

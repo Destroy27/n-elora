@@ -474,6 +474,11 @@ h1{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,1.9rem);margi
         <input type="url" id="wEtalaseVideo" placeholder="https://...mp4 atau link embed TikTok">
         <p class="hint-text">Video tampil di bawah etalase produk. Gunakan link langsung video atau embed TikTok.</p>
       </div>
+      <div class="field full">
+        <label for="wTestimoniVideo">Video testimoni (pisahkan dengan |)</label>
+        <textarea id="wTestimoniVideo" rows="2" placeholder="https://...mp4 | https://www.tiktok.com/embed/v2/..."></textarea>
+        <p class="hint-text">Galeri video testimoni tampil di bawah etalase. Pisahkan beberapa link dengan | atau baris baru.</p>
+      </div>
       <div class="field">
         <label for="wIg">Instagram (URL)</label>
         <input type="url" id="wIg" placeholder="https://instagram.com/...">
@@ -2593,6 +2598,7 @@ const DEFAULT_WEB_ADMIN = {
   waPesan: "Halo N.Elora 🌸, saya mau tanya-tanya.",
   marquee: "Handmade with love|Buket Kawat Bulu|Custom Request|Tahan Lama",
   etalaseVideo: "",
+  testimoniVideo: "",
   ig: "",
   tiktok: "",
   facebook: "",
@@ -2618,6 +2624,7 @@ async function muatWebAdmin(){
   set("wWaPesan", cfg.waPesan || "");
   set("wMarquee", cfg.marquee || "");
   set("wEtalaseVideo", cfg.etalaseVideo || "");
+  set("wTestimoniVideo", cfg.testimoniVideo || "");
   set("wIg", cfg.ig || "");
   set("wTiktok", cfg.tiktok || "");
   set("wFb", cfg.facebook || "");
@@ -2639,6 +2646,7 @@ window.simpanWebAdmin = async function(){
     waPesan: document.getElementById("wWaPesan").value.trim() || DEFAULT_WEB_ADMIN.waPesan,
     marquee: document.getElementById("wMarquee").value.trim() || DEFAULT_WEB_ADMIN.marquee,
     etalaseVideo: document.getElementById("wEtalaseVideo").value.trim(),
+    testimoniVideo: document.getElementById("wTestimoniVideo").value.trim(),
     ig: document.getElementById("wIg").value.trim(),
     tiktok: document.getElementById("wTiktok").value.trim(),
     facebook: document.getElementById("wFb").value.trim(),
